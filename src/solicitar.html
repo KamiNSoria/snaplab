@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapLab | Solicitar préstamo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo" href="index.html">SnapLab</a>
+    <nav class="menu" aria-label="Navegación principal">
+      <a href="index.html">Catálogo</a>
+      <a href="mis-solicitudes.html">Mis solicitudes</a>
+      <a class="boton" href="login.html">Iniciar sesión</a>
+    </nav>
+  </header>
+
+  <main class="contenedor contenedor-estrecho">
+    <a class="volver" href="index.html">← Volver al catálogo</a>
+
+    <section class="intro">
+      <h1>Solicitar préstamo</h1>
+      <p>Elige el equipo, el día y el horario en que lo necesitas.</p>
+    </section>
+
+    <div class="aviso aviso-error" role="alert">
+      Ese equipo ya está reservado en ese horario. Prueba con otra hora u otro día.
+    </div>
+
+    <form class="formulario" novalidate>
+      <div class="campo">
+        <label for="equipo">Equipo</label>
+        <select id="equipo" name="equipo" required>
+          <option value="">Selecciona un equipo</option>
+          <option>Portátil 01</option>
+          <option>Tablet 01</option>
+          <option>Mindstorms 02</option>
+        </select>
+        <p class="ayuda">Solo se muestran los equipos disponibles.</p>
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input type="date" id="fecha" name="fecha" required>
+        <p class="error-campo">No se aceptan fechas pasadas.</p>
+      </div>
+
+      <div class="fila">
+        <div class="campo">
+          <label for="hora-inicio">Hora de inicio</label>
+          <input type="time" id="hora-inicio" name="hora-inicio" required>
+        </div>
+        <div class="campo">
+          <label for="hora-fin">Hora de fin</label>
+          <input type="time" id="hora-fin" name="hora-fin" required>
+          <p class="error-campo">La hora de fin debe ser posterior a la de inicio.</p>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="motivo">Motivo (opcional)</label>
+        <textarea id="motivo" name="motivo" rows="3" placeholder="Ej.: clase de robótica del jueves"></textarea>
+      </div>
+
+      <div class="acciones">
+        <a class="boton boton-secundario" href="index.html">Cancelar</a>
+        <button class="boton" type="submit">Enviar solicitud</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="pie">
+    <p>SnapLab — inspirado en el laboratorio de software de mi universidad. Datos ficticios.</p>
+  </footer>
+</body>
+</html>
